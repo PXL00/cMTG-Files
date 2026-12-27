@@ -13,8 +13,6 @@
     <div id="gallery"></div>
 
     <script>
-        const owner = "pxl00";
-        const repo = "cMTG-Files/TWN";
         
         fetch(`https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main`)
             .then(response => response.json())
@@ -22,7 +20,7 @@
                 const gallery = document.getElementById("gallery");
 
                 files.forEach(file => {
-                    if (/\.(png|jpg|jpeg|gif|webp)$/i.test(file.name)) {
+                    if (/\.(png)$/i.test(file.name)) {
                         const img = document.createElement("img");
                         img.src = file.download_url;
                         img.alt = file.name;

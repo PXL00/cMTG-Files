@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Twinflame</title>
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bilder</h1>
+    <div id="gallery"></div>
+
+    <script>
+        const owner = "pxl00";
+        const repo = "cMTG-Files/TWN/";
+        
+        fetch(`https://api.github.com/repos/${owner}/${repo}/contents`)
+            .then(response => response.json())
+            .then(files => {
+                const gallery = document.getElementById("gallery");
+
+                files.forEach(file => {
+                    if (/\.(png|jpg|jpeg|gif|webp)$/i.test(file.name)) {
+                        const img = document.createElement("img");
+                        img.src = file.download_url;
+                        img.alt = file.name;
+                        gallery.appendChild(img);
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

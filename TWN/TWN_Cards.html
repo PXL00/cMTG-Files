@@ -16,7 +16,7 @@
         const owner = "pxl00";
         const repo = "cMTG-Files/TWN";
         
-        fetch(`https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/images?ref=main`)
+        fetch(`https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main`)
             .then(response => response.json())
             .then(files => {
                 const gallery = document.getElementById("gallery");

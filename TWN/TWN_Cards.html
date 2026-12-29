@@ -1,4 +1,60 @@
 <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Twinflame</title>
+
+    <style>
+        img {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Bilder</h1>
+
+    <input type="number" id="imageWidth" value="200">
+
+    <div id="gallery"></div>
+
+    <script>
+
+        let imageWidth = document.getElementById("imageWidth");
+        let gallery = document.getElementById("gallery");
+
+        imageWidth.addEventListener("input", function() {
+            document.querySelectorAll("img").forEach(function(image) {
+                image.style.width = imageWidth.value + "px";
+            });
+        });
+
+        fetch("https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main")
+            .then(response => response.json())
+            .then(files => {
+
+                files.forEach(file => {
+
+                    if (file.name.endsWith(".png")) {
+
+                        let image = document.createElement("img");
+
+                        image.src = file.download_url;
+                        image.alt = file.name;
+
+                        gallery.appendChild(image);
+
+                    }
+
+                });
+
+            });
+
+    </script>
+
+</body>
+</html><!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <title>Twinflame</title>

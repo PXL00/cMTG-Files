@@ -2,20 +2,36 @@
 <head>
     <meta charset="UTF-8">
     <title>Twinflame</title>
+
     <style>
         img {
-            width: 200px;
+            width: var(--image-width, 200px);
         }
     </style>
 </head>
 <body>
+
     <h1>Bilder</h1>
-    <p> <var>b</var> </p>
+
+    <label>Image width: </label>
+    <input type="range" min="50" max="500" value="200" id="widthSlider">
+    <span id="widthValue">200px</span>
+
     <div id="gallery"></div>
 
     <script>
-        
-        fetch(`https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main`)
+        const slider = document.getElementById("widthSlider");
+        const widthValue = document.getElementById("widthValue");
+
+        slider.addEventListener("input", () => {
+            document.documentElement.style.setProperty(
+                "--image-width", slider.value + "px"
+            );
+
+            widthValue.textContent = slider.value + "px";
+        });
+
+        fetch("https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main")
             .then(response => response.json())
             .then(files => {
                 const gallery = document.getElementById("gallery");
@@ -30,5 +46,6 @@
                 });
             });
     </script>
+
 </body>
 </html>

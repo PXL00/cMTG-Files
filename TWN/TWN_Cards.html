@@ -7,6 +7,19 @@
         img {
             width: 200px;
         }
+        #overlay {
+            display: none;
+            position: fixed;
+            background: rgba(0, 0, 0, 0.8);
+            inset: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        #overlay img {
+            width: auto;
+            max-width: 90%;
+            max-height: 90%;
+        }
     </style>
 </head>
 <body>
@@ -14,6 +27,9 @@
     <input type="number" id="imageWidth" value="200">
     <button onclick="randomCard()">Random Card</button>
     <div id="gallery"></div>
+    <div id="overlay" onclick="this.style.display='none'">
+    <img id="randomImage">
+    </div>
     <script>
         let imageWidth = document.getElementById("imageWidth");
         let gallery = document.getElementById("gallery");
@@ -37,7 +53,9 @@
     function randomCard() {
     let images = document.querySelectorAll("#gallery img");
     let random = images[Math.floor(Math.random() * images.length)];
-    window.open(random.src);
+    document.getElementById("randomImage").src = random.src;
+    document.getElementById("overlay").style.display = "flex";
+}
 }
     </script>
 </body>

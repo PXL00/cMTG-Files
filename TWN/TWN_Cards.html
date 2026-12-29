@@ -12,6 +12,7 @@
 <body>
     <h1>Bilder</h1>
     <input type="number" id="imageWidth" value="200">
+    <button onclick="randomCard()">Random Card</button>
     <div id="gallery"></div>
     <script>
         let imageWidth = document.getElementById("imageWidth");
@@ -33,6 +34,11 @@
                     }
                 });
             });
+    function randomCard() {
+    let images = document.querySelectorAll("#gallery img");
+    let random = images[Math.floor(Math.random() * images.length)];
+    window.open(random.src);
+}
     </script>
 </body>
 </html>

@@ -7,12 +7,13 @@
     <style>
         #gallery img {
             width: 200px;
+            cursor: pointer;
         }
 
         #overlay {
             display: none;
             position: fixed;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.85);
             inset: 0;
             justify-content: center;
             align-items: center;
@@ -23,7 +24,6 @@
             max-width: 90%;
             max-height: 90%;
             width: auto;
-            cursor: default;
         }
     </style>
 </head>
@@ -35,13 +35,15 @@
 
     <div id="gallery"></div>
 
-    <div id="overlay" onclick="this.style.display='none'">
-        <img id="randomImage" onclick="event.stopPropagation()">
+    <div id="overlay" onclick="closeOverlay()">
+        <img id="randomImage">
     </div>
 
     <script>
         let imageWidth = document.getElementById("imageWidth");
         let gallery = document.getElementById("gallery");
+        let overlay = document.getElementById("overlay");
+        let randomImage = document.getElementById("randomImage");
 
         imageWidth.addEventListener("input", function() {
             document.querySelectorAll("#gallery img").forEach(function(image) {
@@ -57,10 +59,24 @@
                         let image = document.createElement("img");
                         image.src = file.download_url;
                         image.alt = file.name;
+
+                        image.onclick = function() {
+                            openOverlay(image.src);
+                        };
+
                         gallery.appendChild(image);
                     }
                 });
             });
+
+        function openOverlay(src) {
+            randomImage.src = src;
+            overlay.style.display = "flex";
+        }
+
+        function closeOverlay() {
+            overlay.style.display = "none";
+        }
 
         function randomCard() {
             let images = document.querySelectorAll("#gallery img");
@@ -68,72 +84,14 @@
             if (images.length === 0) return;
 
             let random = images[Math.floor(Math.random() * images.length)];
+            openOverlay(random.src);
+        }
 
-            document.getElementById("randomImage").src = random.src;
-            document.getElementById("overlay").style.display = "flex";
-        }
-    </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Twinflame</title>
-    <style>
-        img {
-            width: 200px;
-        }
-        #overlay {
-            display: none;
-            position: fixed;
-            background: rgba(0, 0, 0, 0.8);
-            inset: 0;
-            justify-content: center;
-            align-items: center;
-        }
-        #overlay img {
-            width: auto;
-            max-width: 90%;
-            max-height: 90%;
-        }
-    </style>
-</head>
-<body>
-    <h1>Bilder</h1>
-    <input type="number" id="imageWidth" value="200">
-    <button onclick="randomCard()">Random Card</button>
-    <div id="gallery"></div>
-    <div id="overlay" onclick="this.style.display='none'">
-    <img id="randomImage">
-    </div>
-    <script>
-        let imageWidth = document.getElementById("imageWidth");
-        let gallery = document.getElementById("gallery");
-        imageWidth.addEventListener("input", function() {
-            document.querySelectorAll("img").forEach(function(image) {
-                image.style.width = imageWidth.value + "px";
-            });
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeOverlay();
+            }
         });
-        fetch("https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main")
-            .then(response => response.json())
-            .then(files => {
-                files.forEach(file => {
-                    if (file.name.endsWith(".png")) {
-                        let image = document.createElement("img");
-                        image.src = file.download_url;
-                        image.alt = file.name;
-                        gallery.appendChild(image);
-                    }
-                });
-            });
-    function randomCard() {
-    let images = document.querySelectorAll("#gallery img");
-    let random = images[Math.floor(Math.random() * images.length)];
-    document.getElementById("randomImage").src = random.src;
-    document.getElementById("overlay").style.display = "flex";
-}
-}
     </script>
 </body>
 </html>

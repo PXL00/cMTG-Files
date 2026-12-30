@@ -3,6 +3,132 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twinflame</title>
+
+    <style>
+        #gallery img {
+            width: 200px;
+            cursor: pointer;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            background: rgba(0, 0, 0, 0.85);
+            inset: 0;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            width: auto;
+        }
+
+        #randomButton {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: purple;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            #randomButton {
+                width: 80px;
+                height: 80px;
+                bottom: 25px;
+                left: 25px;
+            }
+
+            #gallery img {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Bilder</h1>
+
+    <input type="number" id="imageWidth" value="200">
+
+    <div id="gallery"></div>
+
+    <button id="randomButton" onclick="randomCard()"></button>
+
+    <div id="overlay" onclick="closeOverlay()">
+        <img id="randomImage" onclick="event.stopPropagation()">
+    </div>
+
+    <script>
+        let imageWidth = document.getElementById("imageWidth");
+        let gallery = document.getElementById("gallery");
+        let overlay = document.getElementById("overlay");
+        let randomImage = document.getElementById("randomImage");
+
+        imageWidth.addEventListener("input", function() {
+            document.querySelectorAll("#gallery img").forEach(function(image) {
+                image.style.width = imageWidth.value + "px";
+            });
+        });
+
+        fetch("https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main")
+            .then(response => response.json())
+            .then(files => {
+                files.forEach(file => {
+                    if (file.name.endsWith(".png")) {
+                        let image = document.createElement("img");
+                        image.src = file.download_url;
+                        image.alt = file.name;
+
+                        image.onclick = function() {
+                            openOverlay(image.src);
+                        };
+
+                        gallery.appendChild(image);
+                    }
+                });
+            });
+
+        function openOverlay(src) {
+            randomImage.src = src;
+            overlay.style.display = "flex";
+        }
+
+        function closeOverlay() {
+            overlay.style.display = "none";
+        }
+
+        function randomCard() {
+            let images = document.querySelectorAll("#gallery img");
+
+            if (images.length === 0) return;
+
+            let random = images[Math.floor(Math.random() * images.length)];
+            openOverlay(random.src);
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeOverlay();
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
     <title>Twinflame</title>
 
     <style>

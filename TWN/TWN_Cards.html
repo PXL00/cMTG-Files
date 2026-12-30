@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Twinflame</title>
-
     <style>
         #gallery img {
             width: 200px;
             cursor: pointer;
         }
-
         #overlay {
             display: none;
             position: fixed;
@@ -21,13 +19,11 @@
             cursor: pointer;
             z-index: 999;
         }
-
         #overlay img {
             max-width: 90%;
             max-height: 90%;
             width: auto;
         }
-
         #randomButton {
             position: fixed;
             bottom: 20px;
@@ -41,7 +37,6 @@
             cursor: pointer;
             z-index: 1000;
         }
-
         @media (max-width: 600px) {
             #randomButton {
                 width: 80px;
@@ -50,30 +45,23 @@
                 right: 25px !important;
                 left: auto !important;
             }
-
             #gallery img {
                 width: 100% !important;
             }
         }
     </style>
 </head>
-
 <body>
     <h1>Bilder</h1>
-
     <div id="gallery"></div>
-
     <button id="randomButton" onclick="randomCard()"></button>
-
     <div id="overlay" onclick="closeOverlay()">
         <img id="randomImage" onclick="event.stopPropagation()">
     </div>
-
     <script>
         let gallery = document.getElementById("gallery");
         let overlay = document.getElementById("overlay");
         let randomImage = document.getElementById("randomImage");
-
         fetch("https://api.github.com/repos/PXL00/cMTG-Files/contents/TWN/Images?ref=main")
             .then(response => response.json())
             .then(files => {
@@ -82,25 +70,20 @@
                         let image = document.createElement("img");
                         image.src = file.download_url;
                         image.alt = file.name;
-
                         image.onclick = function() {
                             openOverlay(image.src);
                         };
-
                         gallery.appendChild(image);
                     }
                 });
             });
-
         function openOverlay(src) {
             randomImage.src = src;
             overlay.style.display = "flex";
         }
-
         function closeOverlay() {
             overlay.style.display = "none";
         }
-
         function randomCard() {
             let images = document.querySelectorAll("#gallery img");
 
@@ -109,7 +92,6 @@
             let random = images[Math.floor(Math.random() * images.length)];
             openOverlay(random.src);
         }
-
         document.addEventListener("keydown", function(event) {
             if (event.key === "Escape") {
                 closeOverlay();
